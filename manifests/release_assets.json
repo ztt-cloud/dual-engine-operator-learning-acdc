@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc",
   "release_tag": "paper-data-v1",
-  "availability": "prepared_locally_pending_upload",
+  "availability": "uploaded_and_sha256_verified",
   "files": [
     {
       "path": "data/ieee39/dynamic/train_data_paper.npz",
