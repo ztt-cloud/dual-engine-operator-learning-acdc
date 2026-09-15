@@ -1,0 +1,17 @@
+{
+  "n_samples": 5000,
+  "x_shape": [
+    5000,
+    39,
+    2
+  ],
+  "y_shape": [
+    5000,
+    39,
+    2
+  ],
+  "generation_sec": 4.231327295303345,
+  "output_npz": "static_outputs/steady_data.npz",
+  "input_definition": "X[:, :, 0]=P injection, X[:, :, 1]=Q injection",
+  "target_definition": "Y[:, :, 0]=voltage magnitude, Y[:, :, 1]=voltage angle"
+}

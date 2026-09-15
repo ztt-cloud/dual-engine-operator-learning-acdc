@@ -1,0 +1,16 @@
+{
+  "0:39": "Bus voltage magnitudes V, p.u.",
+  "39:49": "Generator frequencies, Hz, 50 Hz base",
+  "49:59": "Generator power-related states from simulator",
+  "59": "LCC DC current Id, p.u.",
+  "60": "LCC firing angle Alpha, deg",
+  "61": "LCC extinction angle Gamma, deg; dataset-facing continuous angle",
+  "62": "LCC DC active power Pdc, p.u.",
+  "63": "LCC DC reactive power Qdc, p.u.",
+  "64": "LCC GammaRaw, deg; continuous raw extinction-angle calculation",
+  "65": "LCC CFMargin = GammaRaw - GammaCritical, deg",
+  "66": "LCC CFLevel, continuous severity 0-1",
+  "67": "LCC IsCF flag, 0/1",
+  "68:78": "10 generator COI-relative rotor angles, deg, unwrapped",
+  "78": "COI angle spread=max(delta_rel)-min(delta_rel), deg"
+}

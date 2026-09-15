@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.download-cache/
+*.download
+data/ieee39/dynamic/train_data_paper.npz
+data/ieee300/dynamic/train_data_ieee300_detailed.npz
+results/ieee39/dynamic/test_predictions_paper_model.npz
+results/ieee300/dynamic/test_predictions_model_primary.npz

@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETE",
+  "model_name": "ieee300_b4_faultaware_regime_conditioned_operator",
+  "best_epoch": 237,
+  "best_val_loss": 1.7459198170701662,
+  "test_metrics_file": "test_metrics.json",
+  "predictions_file": "test_predictions_model_primary.npz",
+  "paper_primary_prediction_key": "y_pred_raw",
+  "projected_prediction_role": "supplementary_only",
+  "prediction_keys": [
+    "y_true",
+    "y_pred_raw",
+    "y_pred_projected",
+    "test_indices",
+    "route_weights",
+    "query_t_s"
+  ]
+}

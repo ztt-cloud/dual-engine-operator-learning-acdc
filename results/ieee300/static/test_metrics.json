@@ -1,0 +1,33 @@
+{
+  "voltage_rmse_pu": 0.006311176810413599,
+  "voltage_mae_pu": 0.003307993756607175,
+  "voltage_max_error_pu": 0.06076782941818237,
+  "angle_rmse_deg": 0.6534467339515686,
+  "angle_mae_deg": 0.23043887317180634,
+  "angle_max_error_deg": 7.363281726837158,
+  "voltage_violation_accuracy": 0.95775,
+  "voltage_violation_precision": 0.9297243807082718,
+  "voltage_violation_recall": 0.9661898459956336,
+  "voltage_violation_f1": 0.9476064302514478,
+  "n_true_violations": 118633,
+  "n_pred_violations": 123286,
+  "violation_prevalence_pct": 39.544333333333334,
+  "model_name": "ieee300_static_gcn_residual_nodewise_kan_v2",
+  "params": 71408,
+  "n_gcn_layers": 4,
+  "d_hidden": 64,
+  "d_global": 16,
+  "kan_backend": "efficient_kan",
+  "node_types": {
+    "default": 36,
+    "generator": 69,
+    "load": 194,
+    "lcc": 1
+  },
+  "best_val_loss_scaled": 0.03390788701176643,
+  "best_epoch": 198,
+  "n_train": 3500,
+  "n_val": 500,
+  "n_test": 1000,
+  "device": "cuda"
+}

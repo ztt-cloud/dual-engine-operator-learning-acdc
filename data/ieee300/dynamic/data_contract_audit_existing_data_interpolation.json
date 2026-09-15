@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "contract_version": "ieee300-b4-full-strict-v2-corrected",
+  "split_contract_version": "ieee300-existing-data-input-support-interpolation-v1",
+  "n_samples": 15000,
+  "storage_backend": "reused_memory_mapped_npy_directory",
+  "x_shape": [
+    15000,
+    40,
+    521
+  ],
+  "y_shape": [
+    15000,
+    490,
+    521
+  ],
+  "x_dtype": "float32",
+  "y_dtype": "float32",
+  "source_full_scan": {
+    "audit_id": "ieee300-b4-full-strict-v2-realdata-audit-final-20260728",
+    "execution_status": "COMPLETED",
+    "source_sha256": {
+      "data_npz": "267ceb0f7abba9fa5470137b18a1172759167074ddb319b5e7a394c562220dbf",
+      "metadata_csv": "0fd47285e341fa0e6083a27dfd810ab67a1e72ce13033264edd82d7e71ce9921",
+      "case_npz": "ddc43e93595b24e607f8464ac3c23b0d8b60d04495198b467e1d0d6723ecebe6",
+      "generation_args": "1f9456c85b81860edaddadcdb74134a55049e52adf715dca6c92cc6189be9b84"
+    },
+    "adjudication": "PASS_WITH_DERIVED_METADATA_REPAIR"
+  },
+  "time_provenance": {
+    "status": "PASS",
+    "verification_level": "verified_generator_slicing_contract_plus_stored_xy_hash",
+    "time_source": "derived_from_verified_generator_sampling_contract",
+    "x_last_relative_to_clearing_s": -0.01,
+    "y_first_relative_to_clearing_s": 0.0,
+    "trajectory_hash_count": 15000,
+    "archived_source_time_arrays_present": false,
+    "original_full_trajectory_reconstruction_claimed": false
+  },
+  "existing_data_reuse": {
+    "status": "PASS",
+    "trajectory_generation_invoked": false,
+    "trajectory_arrays_modified": false,
+    "metadata_fault_duration_modified": false,
+    "base_prepared_audit_sha256": "ce60e4ee497fe453f7a42b0d7eb8806f5aad0c00b5c8b9be964275afae1159c4",
+    "base_audit_adjudication": "PASS_WITH_DERIVED_METADATA_REPAIR"
+  },
+  "fault_duration_s": {
+    "role": "continuous_input_support_coordinate_and_model_condition",
+    "unique_count": 24,
+    "min": 0.04,
+    "max": 0.3399999999999998,
+    "distribution": {
+      "0.04": 693,
+      "0.05": 1360,
+      "0.06": 1379,
+      "0.07": 1341,
+      "0.08": 1317,
+      "0.09": 1305,
+      "0.1": 629,
+      "0.18": 228,
+      "0.19": 416,
+      "0.2": 419,
+      "0.21": 333,
+      "0.22": 354,
+      "0.23": 357,
+      "0.24": 412,
+      "0.25": 372,
+      "0.26": 373,
+      "0.27": 405,
+      "0.28": 465,
+      "0.29": 510,
+      "0.3": 532,
+      "0.31": 518,
+      "0.32": 503,
+      "0.33": 533,
+      "0.34": 246
+    }
+  },
+  "support_domain": {
+    "status": "PASS",
+    "definition": {
+      "discrete_cells": [
+        "fault_bus",
+        "effective_postfault_line"
+      ],
+      "continuous_features": [
+        "log10_fault_impedance",
+        "effective_fault_duration_s"
+      ],
+      "geometry": "cellwise training convex hull",
+      "local_density": "normalized 3-nearest-training-neighbor distance",
+      "support_geometry_uses_outcome_labels": false,
+      "fault_duration_is_a_support_dimension": true,
+      "trajectory_timing_modified": false
+    },
+    "support_cell_count": 597,
+    "mandatory_train_anchor_count": 3620,
+    "validation": {
+      "sample_count": 1500,
+      "inside_training_convex_hull_count": 1500,
+      "inside_training_convex_hull_fraction": 1.0,
+      "normalized_knn_distance": {
+        "count": 1500,
+        "finite_count": 1500,
+        "p50": 0.0931594993263314,
+        "p90": 0.3148796659555671,
+        "p95": 0.39469768279856254,
+        "max": 1.1109168416858721
+      },
+      "hull_margin": {
+        "count": 1500,
+        "finite_count": 1500,
+        "p50": 0.02,
+        "p90": 0.049999999999999795,
+        "p95": 0.059999999999999595,
+        "max": 0.10005365387656458
+      }
+    },
+    "test": {
+      "sample_count": 3000,
+      "inside_training_convex_hull_count": 3000,
+      "inside_training_convex_hull_fraction": 1.0,
+      "normalized_knn_distance": {
+        "count": 3000,
+        "finite_count": 3000,
+        "p50": 0.09523789541170459,
+        "p90": 0.3297449383046672,
+        "p95": 0.420125018027149,
+        "max": 0.9771837195693716
+      },
+      "hull_margin": {
+        "count": 3000,
+        "finite_count": 3000,
+        "p50": 0.019999999999999993,
+        "p90": 0.04999999999999982,
+        "p95": 0.06073691721394031,
+        "max": 0.10999999999999992
+      }
+    }
+  },
+  "split_counts": {
+    "train": 10500,
+    "val": 1500,
+    "test": 3000
+  },
+  "regime_counts": {
+    "0": 3390,
+    "1": 4756,
+    "2": 1873,
+    "3": 1604,
+    "4": 1541,
+    "5": 166,
+    "6": 265,
+    "7": 1405
+  },
+  "case": {
+    "case_path": "data/ieee300_detailed_acdc_case.npz",
+    "case_fingerprint_sha256": "28872c24e1cefe5960f536d634cda451fd88db1f393d7ae77dff49e4c7df5194",
+    "nbus": 300,
+    "ngen": 69,
+    "n_edges": 304,
+    "gen_buses_count": 69,
+    "load_buses_count": 195,
+    "conv_buses": [
+      25
+    ],
+    "node_static_dim": 8,
+    "adjacency_bank_shape": [
+      305,
+      300,
+      300
+    ],
+    "distance_shape": [
+      300,
+      300
+    ]
+  },
+  "file_sha256": {
+    "data": "c5380459d0edc6c647c5be60bbc06d8c33ba9565f126459678ca30e1e4a82191",
+    "provenance": "09485869e52a0d075f5b94e19add0a1c58423087a8f0e0709c1bc62784ceb5d7",
+    "manifest": "96466c53c4ce2a8024302538177c92daf1fecdea36a85fd333f9e70bbd9dda2a",
+    "split": "d73dfc2dd03085157ca71cff3527e5d1ad71fae7d743d208eeefcfafa173075f",
+    "support_report": "6c059bfbee40fb60a9dfae88a9c772c53211e59503285bf01cf0333ee08681ca",
+    "support_per_sample": "32b4113ace15d20ae6b8953cc7a4a30401ffcb3f861975c46cb5b13dfca51234",
+    "case": "ddc43e93595b24e607f8464ac3c23b0d8b60d04495198b467e1d0d6723ecebe6",
+    "config": "daaa09a012cf22fafaebb7883030f3bd358f5520a8a7dc226c7451fd01b2a912",
+    "base_config": "0f5f840ff7dde2f5b045595682ccf8fd9184c73dd52ec8e9244f71ae00dbb783"
+  },
+  "claims": {
+    "trajectory_arrays_modified": false,
+    "new_trajectory_simulation_performed": false,
+    "derived_metadata_repair_applied": true,
+    "generator_sampling_contract_verified": true,
+    "support_geometry_uses_outcome_labels": false,
+    "outcome_regime_used_only_for_post_geometry_holdout_balance": true,
+    "all_validation_inside_training_hull": true,
+    "all_test_inside_training_hull": true,
+    "fault_duration_preserved_and_used_as_support_coordinate": true
+  }
+}

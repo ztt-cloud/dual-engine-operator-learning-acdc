@@ -1,0 +1,43 @@
+{
+  "N": 10000,
+  "requested_N": 10000,
+  "candidate_trials": 48736,
+  "target_sustained_angle_ratio": 0.35,
+  "sustained_angle_instability": 3500,
+  "sustained_angle_instability_ratio": 0.35,
+  "stable_or_non_sustained": 6500,
+  "cf_event": 1130,
+  "cf_ratio": 0.113,
+  "event_type_counts": {
+    "sustained_angle_instability": 3500,
+    "stable_angle_recovery": 6388,
+    "pole_slip_resync": 112
+  },
+  "reject_counts": {
+    "simulation_failed": 0,
+    "not_target_bucket": 38736,
+    "sustained_full": 0,
+    "non_sustained_full": 0
+  },
+  "SIM_DT": 0.001,
+  "OUTPUT_DT": 0.01,
+  "HISTORY_STEPS": 40,
+  "OUTPUT_STEPS": 490,
+  "FAULT_START_T": 3.0,
+  "time_slicing_policy": "clearing_aligned: X=[fault_end-0.4, fault_end], Y=[fault_end, fault_end+4.9]",
+  "fault_duration_quantized_to_output_dt": true,
+  "duration_was_quantized_count": 10000,
+  "feature_dim": 79,
+  "X_shape": [
+    10000,
+    40,
+    79
+  ],
+  "Y_shape": [
+    10000,
+    490,
+    79
+  ],
+  "elapsed_sec": 85016.43892264366,
+  "label_policy": "S=1 means non-sustained rotor-angle event; ANGLE=1 means true sustained_angle_instability."
+}

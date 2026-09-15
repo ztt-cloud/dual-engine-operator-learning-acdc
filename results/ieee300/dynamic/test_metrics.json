@@ -1,0 +1,156 @@
+{
+  "raw": {
+    "n_samples": 3000,
+    "all": {
+      "rmse": 5.268322074764556,
+      "mae": 0.6693832448321549
+    },
+    "bus_voltage_pu": {
+      "rmse": 0.005885624093851981,
+      "mae": 0.0014498431391292282
+    },
+    "generator_delta_deg": {
+      "rmse": 11.74909228508541,
+      "mae": 4.284386216825672
+    },
+    "generator_frequency_hz": {
+      "rmse": 0.2201507954035413,
+      "mae": 0.053516448875546845
+    },
+    "generator_pe_pu": {
+      "rmse": 0.12986383655368722,
+      "mae": 0.033153459410305786
+    },
+    "lcc_all_channels": {
+      "rmse": 0.8511013647614425,
+      "mae": 0.067810878251518
+    },
+    "global_indicators": {
+      "rmse": 31.383403319481577,
+      "mae": 9.220109415770862
+    },
+    "frequency_nadir_rmse_hz": 0.21890152273394706,
+    "frequency_zenith_rmse_hz": 0.20518760867906108,
+    "cf_pointwise_precision": 0.805111821086262,
+    "cf_pointwise_recall": 0.16766467065868262,
+    "cf_pointwise_f1": 0.27753303964757703
+  },
+  "projected": {
+    "n_samples": 3000,
+    "all": {
+      "rmse": 5.268322074764556,
+      "mae": 0.6693832448321531
+    },
+    "bus_voltage_pu": {
+      "rmse": 0.005885624093851981,
+      "mae": 0.0014498431391292282
+    },
+    "generator_delta_deg": {
+      "rmse": 11.74909228508541,
+      "mae": 4.284386216825672
+    },
+    "generator_frequency_hz": {
+      "rmse": 0.2201507954035413,
+      "mae": 0.053516448875546845
+    },
+    "generator_pe_pu": {
+      "rmse": 0.12986383655368722,
+      "mae": 0.033153459410305786
+    },
+    "lcc_all_channels": {
+      "rmse": 0.8511013647614031,
+      "mae": 0.06781087825140987
+    },
+    "global_indicators": {
+      "rmse": 31.383403319481577,
+      "mae": 9.220109415770862
+    },
+    "frequency_nadir_rmse_hz": 0.21890152273394706,
+    "frequency_zenith_rmse_hz": 0.20518760867906108,
+    "cf_pointwise_precision": 0.805111821086262,
+    "cf_pointwise_recall": 0.16766467065868262,
+    "cf_pointwise_f1": 0.27753303964757703
+  },
+  "inference_ms_per_sample": 113.86905039994356,
+  "primary_prediction": "y_pred_raw",
+  "prediction_key_for_paper": "y_pred_raw",
+  "primary": {
+    "n_samples": 3000,
+    "all": {
+      "rmse": 5.268322074764556,
+      "mae": 0.6693832448321549
+    },
+    "bus_voltage_pu": {
+      "rmse": 0.005885624093851981,
+      "mae": 0.0014498431391292282
+    },
+    "generator_delta_deg": {
+      "rmse": 11.74909228508541,
+      "mae": 4.284386216825672
+    },
+    "generator_frequency_hz": {
+      "rmse": 0.2201507954035413,
+      "mae": 0.053516448875546845
+    },
+    "generator_pe_pu": {
+      "rmse": 0.12986383655368722,
+      "mae": 0.033153459410305786
+    },
+    "lcc_all_channels": {
+      "rmse": 0.8511013647614425,
+      "mae": 0.067810878251518
+    },
+    "global_indicators": {
+      "rmse": 31.383403319481577,
+      "mae": 9.220109415770862
+    },
+    "frequency_nadir_rmse_hz": 0.21890152273394706,
+    "frequency_zenith_rmse_hz": 0.20518760867906108,
+    "cf_pointwise_precision": 0.805111821086262,
+    "cf_pointwise_recall": 0.16766467065868262,
+    "cf_pointwise_f1": 0.27753303964757703
+  },
+  "supplementary_projected": {
+    "n_samples": 3000,
+    "all": {
+      "rmse": 5.268322074764556,
+      "mae": 0.6693832448321531
+    },
+    "bus_voltage_pu": {
+      "rmse": 0.005885624093851981,
+      "mae": 0.0014498431391292282
+    },
+    "generator_delta_deg": {
+      "rmse": 11.74909228508541,
+      "mae": 4.284386216825672
+    },
+    "generator_frequency_hz": {
+      "rmse": 0.2201507954035413,
+      "mae": 0.053516448875546845
+    },
+    "generator_pe_pu": {
+      "rmse": 0.12986383655368722,
+      "mae": 0.033153459410305786
+    },
+    "lcc_all_channels": {
+      "rmse": 0.8511013647614031,
+      "mae": 0.06781087825140987
+    },
+    "global_indicators": {
+      "rmse": 31.383403319481577,
+      "mae": 9.220109415770862
+    },
+    "frequency_nadir_rmse_hz": 0.21890152273394706,
+    "frequency_zenith_rmse_hz": 0.20518760867906108,
+    "cf_pointwise_precision": 0.805111821086262,
+    "cf_pointwise_recall": 0.16766467065868262,
+    "cf_pointwise_f1": 0.27753303964757703
+  },
+  "raw_prediction_preserved": true,
+  "projection_is_supplementary_only": true,
+  "note": "Paper-primary metrics use raw model output. Projection is supplementary and never fitted on test data.",
+  "best_epoch": 237,
+  "best_val_loss": 1.7459198170701662,
+  "trainable_parameters": 5543496,
+  "model_name": "ieee300_b4_faultaware_regime_conditioned_operator"
+}

@@ -1,0 +1,138 @@
+{
+  "model": {
+    "feature_dim": 521,
+    "num_buses": 300,
+    "num_generators": 69,
+    "history_steps": 40,
+    "output_steps": 490,
+    "d_model": 160,
+    "basis_dim": 128,
+    "condition_dim": 96,
+    "entity_dim": 16,
+    "coeff_dim": 64,
+    "n_routes": 8,
+    "grid_size": 2,
+    "spline_order": 1,
+    "transformer_layers": 3,
+    "transformer_heads": 8,
+    "dropout": 0.08,
+    "kan_chunk_size": 32768,
+    "output_dt_s": 0.01
+  },
+  "data": {
+    "require_sample_weight": true,
+    "require_regime": true,
+    "expected_n_samples": 15000,
+    "metadata_columns": {
+      "fault_bus": "fault_bus",
+      "fault_impedance": "fault_impedance",
+      "effective_fault_duration": "effective_fault_duration_s",
+      "fault_start": "fault_start_t_s",
+      "fault_end": "fault_end_t_s",
+      "split_time": "split_t_s",
+      "x_last_time": "x_last_t_s",
+      "y_first_time": "y_first_t_s",
+      "output_dt": "output_dt_s",
+      "postfault_line": "postfault_line",
+      "postfault_line_mode": "postfault_line_mode",
+      "regime": "regime",
+      "sample_weight": "sample_weight",
+      "numerical_bad": "numerical_bad",
+      "cf_concurrent": "cf_concurrent"
+    },
+    "storage_backend": "npy_directory",
+    "x_file": "X.npy",
+    "y_file": "Y.npy",
+    "provenance_files": {
+      "trajectory_sha256": "trajectory_sha256.npy",
+      "provenance_report": "provenance_report.json"
+    }
+  },
+  "loss": {
+    "trajectory": 1.0,
+    "first_difference": 0.2,
+    "curvature": 0.08,
+    "early_postfault": 0.5,
+    "frequency_shape": 0.35,
+    "pe_oscillation": 0.45,
+    "trend_osc_separation": 0.25,
+    "lcc_cf_joint": 0.3,
+    "physical_bounds": 0.05,
+    "entity_global_consistency": 0.15,
+    "route_supervision": 0.08,
+    "route_balance": 0.01
+  },
+  "training": {
+    "epochs": 240,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.003,
+    "early_stopping_patience": 32,
+    "scheduler_patience": 4,
+    "scheduler_factor": 0.5,
+    "minimum_learning_rate": 5e-07,
+    "gradient_clip_norm": 1.0,
+    "amp": true,
+    "num_workers": 0,
+    "pin_memory": true,
+    "persistent_workers": false,
+    "prefetch_factor": 2,
+    "seed": 20260528,
+    "deterministic": false,
+    "scaler_fit_chunk_samples": 16,
+    "log_every_batches": 25
+  },
+  "timing": {
+    "alignment": "variable-clearing",
+    "fault_start_t_s": 3.0,
+    "output_dt_s": 0.01,
+    "y_starts_at_clearing": true,
+    "x_last_is_one_step_before_clearing": true,
+    "query_start_t_s": 0.0,
+    "query_end_t_s": 4.89,
+    "input_dt_s": 0.01,
+    "time_tolerance_s": 1e-06
+  },
+  "regime_mapping": {
+    "0": "stable_recovery_without_cf_or_severe_frequency",
+    "1": "stable_recovery_after_severe_frequency_excursion",
+    "2": "angle_instability_without_cf",
+    "3": "recovered_cf_without_angle_instability",
+    "4": "frequency_instability_without_angle_cf_or_voltage_failure",
+    "5": "voltage_non_recovery_without_angle_or_cf",
+    "6": "angle_instability_with_cf",
+    "7": "unrecovered_or_mixed_cf_without_angle_instability"
+  },
+  "split": {
+    "train_count": 10500,
+    "val_count": 1500,
+    "test_count": 3000,
+    "seed": 20260528
+  },
+  "support": {
+    "duration_tolerance_s": 1e-06,
+    "discrete_cells": [
+      "fault_bus",
+      "effective_postfault_line"
+    ],
+    "continuous_features": [
+      {
+        "name": "log10_fault_impedance",
+        "column": "fault_impedance",
+        "transform": "log10"
+      },
+      {
+        "name": "effective_fault_duration_s",
+        "column": "effective_fault_duration_s",
+        "transform": "identity"
+      }
+    ],
+    "minimum_cell_samples": 3,
+    "knn_k": 3,
+    "require_validation_inside_training_hull": true,
+    "require_test_inside_training_hull": true,
+    "support_geometry_uses_outcome_labels": false,
+    "trajectory_timing_modified": false
+  }
+}

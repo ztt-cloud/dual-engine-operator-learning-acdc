@@ -1,0 +1,482 @@
+{
+  "repository": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc",
+  "release_tag": "paper-data-v1",
+  "availability": "prepared_locally_pending_upload",
+  "files": [
+    {
+      "path": "data/ieee39/dynamic/train_data_paper.npz",
+      "bytes": 1286513768,
+      "sha256": "3e8614ec30ed79a842ea3c7049e05b36e5227b49e446753aecbdc5d8f869c0f4",
+      "source": "ieee39_true_sustained35_clean_model/ieee39_true_sustained35_clean_model/paper_dataset_outputs_N10000_dt001_true_sustained35_clearing_aligned/train_data_paper.npz",
+      "transformation": "none; concatenate parts in order",
+      "parts": [
+        {
+          "name": "data__ieee39__dynamic__train_data_paper.npz",
+          "bytes": 1286513768,
+          "sha256": "3e8614ec30ed79a842ea3c7049e05b36e5227b49e446753aecbdc5d8f869c0f4",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee39__dynamic__train_data_paper.npz"
+        }
+      ],
+      "arrays": {
+        "X.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000,
+            40,
+            79
+          ]
+        },
+        "Y.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000,
+            490,
+            79
+          ]
+        },
+        "S.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "F.npy": {
+          "descr": "<i8",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "DUR.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "DUR_REQUESTED.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "DUR_WAS_QUANTIZED.npy": {
+          "descr": "<i8",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "FAULT_START_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "FAULT_END_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "INPUT_START_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "SPLIT_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "DATA_END_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "MODEL_WINDOW_FAULT_START_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "MODEL_WINDOW_FAULT_END_T.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "IMP.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "LINEU.npy": {
+          "descr": "<i8",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "LINEV.npy": {
+          "descr": "<i8",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "ANGLE.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "CF.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "FREQ_SEVERE.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "VOLT_NONREC.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "SUSTAINED_ANGLE.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "POLE_SLIP_RESYNC.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "POLE_SLIP_EVENT.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "ANGLE_EVENT_TYPE.npy": {
+          "descr": "<U27",
+          "fortran_order": false,
+          "shape": [
+            10000
+          ]
+        },
+        "feature_layout.npy": {
+          "descr": "<U702",
+          "fortran_order": false,
+          "shape": []
+        }
+      }
+    },
+    {
+      "path": "results/ieee39/dynamic/test_predictions_paper_model.npz",
+      "bytes": 769783166,
+      "sha256": "db79c78f1a754c6eb4af2805ae0d1c6c086728cb845453b69785b82aa72a0a34",
+      "source": "ieee39_true_sustained35_clean_model/ieee39_true_sustained35_clean_model/paper_training_outputs_N10000_clearing_aligned_E400/test_predictions_paper_model.npz",
+      "transformation": "none; concatenate parts in order",
+      "parts": [
+        {
+          "name": "results__ieee39__dynamic__test_predictions_paper_model.npz",
+          "bytes": 769783166,
+          "sha256": "db79c78f1a754c6eb4af2805ae0d1c6c086728cb845453b69785b82aa72a0a34",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/results__ieee39__dynamic__test_predictions_paper_model.npz"
+        }
+      ],
+      "arrays": {
+        "test_indices.npy": {
+          "descr": "<i8",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        },
+        "y_true.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001,
+            490,
+            79
+          ]
+        },
+        "y_pred.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001,
+            490,
+            79
+          ]
+        },
+        "y_pred_raw.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001,
+            490,
+            79
+          ]
+        },
+        "prob_stable.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        },
+        "prob_angle.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        },
+        "prob_cf.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        },
+        "true_stable.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        },
+        "true_angle.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        },
+        "true_cf.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            2001
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/ieee300/dynamic/train_data_ieee300_detailed.npz",
+      "bytes": 13524961539,
+      "sha256": "267ceb0f7abba9fa5470137b18a1172759167074ddb319b5e7a394c562220dbf",
+      "source": "ieee300_model_library/ieee300_model_library/outputs/ieee300_b4_targeted_N15000/train_data_ieee300_detailed.npz",
+      "transformation": "none; concatenate parts in order",
+      "parts": [
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part001",
+          "bytes": 1887436800,
+          "sha256": "aefe9d252cf63ea09d6b56d15d16c65bd441be5a08587b477f2cb04b0749a388",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part001"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part002",
+          "bytes": 1887436800,
+          "sha256": "de96dd9b8509f92f2dd16a76affa5965003975d94a517dc9e2865fb568923203",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part002"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part003",
+          "bytes": 1887436800,
+          "sha256": "907be8e11ca5f3d0508b671d842ca02aa0335cff80e57ab7799817e2730951bc",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part003"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part004",
+          "bytes": 1887436800,
+          "sha256": "a3214885ac8cb79a716a38979357615946ce4192c3f0dd47983f4c2a26620d56",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part004"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part005",
+          "bytes": 1887436800,
+          "sha256": "df78e9e5577119efdd961e04fd28c1176957873b15ec5cce2858d32334c52c56",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part005"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part006",
+          "bytes": 1887436800,
+          "sha256": "52406eddab4011a574fc776094f60f1f3c4cd454864de87a4050673e956fe0e2",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part006"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part007",
+          "bytes": 1887436800,
+          "sha256": "5cc93139b8958acb7949ca33db210542b32db78bdcc376b7a96851b508620166",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part007"
+        },
+        {
+          "name": "data__ieee300__dynamic__train_data_ieee300_detailed.npz.part008",
+          "bytes": 312903939,
+          "sha256": "d3af25a6a32ddccfb3c4d3ff6fb41d2b63f9fef98b51103524e55feb9b9776f6",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/data__ieee300__dynamic__train_data_ieee300_detailed.npz.part008"
+        }
+      ],
+      "arrays": {
+        "X.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            15000,
+            40,
+            521
+          ]
+        },
+        "Y.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            15000,
+            490,
+            521
+          ]
+        }
+      }
+    },
+    {
+      "path": "results/ieee300/dynamic/test_predictions_model_primary.npz",
+      "bytes": 7575962039,
+      "sha256": "f0116a520cb7945c2156bf825f7a74113c3284af3c47701360a9db5edb93dc1f",
+      "source": "ieee300_model_library/ieee300_model_library/outputs/run_ieee300_existing_data_interp_20260828_002439/test_predictions_model_primary.npz",
+      "transformation": "none; concatenate parts in order",
+      "parts": [
+        {
+          "name": "results__ieee300__dynamic__test_predictions_model_primary.npz.part001",
+          "bytes": 1887436800,
+          "sha256": "07692021eb475536ef47c052e5010cc5259cb9da96dec0b7847d808d48f30fcf",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/results__ieee300__dynamic__test_predictions_model_primary.npz.part001"
+        },
+        {
+          "name": "results__ieee300__dynamic__test_predictions_model_primary.npz.part002",
+          "bytes": 1887436800,
+          "sha256": "999ae42c8c4fa7bd9e8103a046ee882938cc7912d03cff1a581bac676fdb18ee",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/results__ieee300__dynamic__test_predictions_model_primary.npz.part002"
+        },
+        {
+          "name": "results__ieee300__dynamic__test_predictions_model_primary.npz.part003",
+          "bytes": 1887436800,
+          "sha256": "a3a4b1443b6fcc30171d4cdd95973b6e71c8c58dd1c83b7862ef732548885586",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/results__ieee300__dynamic__test_predictions_model_primary.npz.part003"
+        },
+        {
+          "name": "results__ieee300__dynamic__test_predictions_model_primary.npz.part004",
+          "bytes": 1887436800,
+          "sha256": "8d42d21613550f858779172084c77fc60cf6f50647d74d5feba45196d5e64614",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/results__ieee300__dynamic__test_predictions_model_primary.npz.part004"
+        },
+        {
+          "name": "results__ieee300__dynamic__test_predictions_model_primary.npz.part005",
+          "bytes": 26214839,
+          "sha256": "53e882d2273f90aaa1512786e2fbcb56ae1ee510a558dad81b130f4cf0179570",
+          "url": "https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/download/paper-data-v1/results__ieee300__dynamic__test_predictions_model_primary.npz.part005"
+        }
+      ],
+      "arrays": {
+        "feature_mean.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            521
+          ]
+        },
+        "feature_std.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            521
+          ]
+        },
+        "query_t_s.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            490
+          ]
+        },
+        "route_weights.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            3000,
+            8
+          ]
+        },
+        "test_indices.npy": {
+          "descr": "<i8",
+          "fortran_order": false,
+          "shape": [
+            3000
+          ]
+        },
+        "y_pred_projected.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            3000,
+            490,
+            521
+          ]
+        },
+        "y_pred_raw.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            3000,
+            490,
+            521
+          ]
+        },
+        "y_true.npy": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            3000,
+            490,
+            521
+          ]
+        }
+      }
+    }
+  ]
+}

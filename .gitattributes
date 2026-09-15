@@ -1,0 +1,8 @@
+# Numerical artifacts in this repository are ordinary Git blobs, not LFS pointers.
+*.npz -filter -diff -merge -text
+*.npy -filter -diff -merge -text
+*.csv text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf

@@ -1,0 +1,20 @@
+{
+  "note": "Mechanistic self-built IEEE300-scale AC/DC dynamic benchmark derived from the IEEE-39 simulation logic. It is not an official IEEE 300-bus dynamic case.",
+  "nbus": 300,
+  "ngen": 69,
+  "nload": 195,
+  "nbranch": 304,
+  "n_ltc": 60,
+  "conv_buses_0_based": [
+    25
+  ],
+  "rectifier_buses_0_based": [
+    240
+  ],
+  "contains": [
+    "Ybus-ready branch data",
+    "load admittance data",
+    "generator Norton admittance data",
+    "LCC-HVDC terminal buses"
+  ]
+}

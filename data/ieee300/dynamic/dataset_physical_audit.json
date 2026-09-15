@@ -1,0 +1,30 @@
+{
+  "n": 15000,
+  "X_shape": [
+    15000,
+    40,
+    521
+  ],
+  "Y_shape": [
+    15000,
+    490,
+    521
+  ],
+  "feature_dim_ok": true,
+  "finite_X": true,
+  "finite_Y": true,
+  "Y_freq_min_hz": 45.00029754638672,
+  "Y_freq_max_hz": 59.23733901977539,
+  "X_freq_min_hz": 45.00043487548828,
+  "X_freq_max_hz": 58.87038040161133,
+  "bad_frequency_sample_count": 0,
+  "global_fmin_mismatch_max": 0.0,
+  "global_fmax_mismatch_max": 0.0,
+  "global_vmin_mismatch_max": 0.0,
+  "metadata_numerical_bad_sum": 0,
+  "metadata_prefault_bad_sum": 15000,
+  "metadata_prefault_audit_bad_sum": 15000,
+  "metadata_prefault_hard_bad_sum": 0,
+  "rows_count_match": true,
+  "passed": true
+}

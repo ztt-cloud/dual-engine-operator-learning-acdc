@@ -1,0 +1,364 @@
+{
+  "results/ieee39/static/static_test_predictions.npz": {
+    "y_true.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        1000,
+        39,
+        2
+      ]
+    },
+    "y_pred.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        1000,
+        39,
+        2
+      ]
+    },
+    "test_indices.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1000
+      ]
+    }
+  },
+  "results/ieee300/dynamic/scaler.npz": {
+    "mean.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        521
+      ]
+    },
+    "std.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        521
+      ]
+    },
+    "count.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    }
+  },
+  "results/ieee300/dynamic/test_indices.npy": {
+    "descr": "<i8",
+    "fortran_order": false,
+    "shape": [
+      3000
+    ]
+  },
+  "results/ieee300/dynamic/train_indices.npy": {
+    "descr": "<i8",
+    "fortran_order": false,
+    "shape": [
+      10500
+    ]
+  },
+  "results/ieee300/dynamic/val_indices.npy": {
+    "descr": "<i8",
+    "fortran_order": false,
+    "shape": [
+      1500
+    ]
+  },
+  "results/ieee300/static/test_predictions.npz": {
+    "y_true.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        1000,
+        300,
+        2
+      ]
+    },
+    "y_pred.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        1000,
+        300,
+        2
+      ]
+    }
+  },
+  "data/ieee39/dynamic/test_indices.npy": {
+    "descr": "<i8",
+    "fortran_order": false,
+    "shape": [
+      2001
+    ]
+  },
+  "data/ieee39/static/steady_data.npz": {
+    "X.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        5000,
+        39,
+        2
+      ]
+    },
+    "Y.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        5000,
+        39,
+        2
+      ]
+    }
+  },
+  "data/ieee300/case/ieee300_detailed_acdc_case.npz": {
+    "nbus.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "ngen.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "nload.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "nbranch.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "n_ltc.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "nconv.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "base_mva.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "areas.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        300
+      ]
+    },
+    "edge_index.npy": {
+      "descr": "<i8",
+      "fortran_order": true,
+      "shape": [
+        2,
+        304
+      ]
+    },
+    "edge_attr.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        304,
+        6
+      ]
+    },
+    "gen_buses.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "load_buses.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        195
+      ]
+    },
+    "conv_buses.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "rect_buses.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "H.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "M.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "D.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "Xd_prime.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "Ra.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "Eqp0.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "Pm.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        69
+      ]
+    },
+    "Pd.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        300
+      ]
+    },
+    "Qd.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        300
+      ]
+    },
+    "bus_base_kv.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        300
+      ]
+    },
+    "Bbus.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        300,
+        300
+      ]
+    }
+  },
+  "data/ieee300/dynamic/split_indices_existing_data_interpolation.npz": {
+    "train.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        10500
+      ]
+    },
+    "val.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1500
+      ]
+    },
+    "test.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        3000
+      ]
+    },
+    "seed.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    },
+    "support_contract_version.npy": {
+      "descr": "<U96",
+      "fortran_order": false,
+      "shape": [
+        1
+      ]
+    }
+  },
+  "data/ieee300/static/steady_data_ieee300.npz": {
+    "X.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        5000,
+        300,
+        2
+      ]
+    },
+    "Y.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        5000,
+        300,
+        2
+      ]
+    }
+  },
+  "data/ieee300/dynamic/provenance/trajectory_sha256.npy": {
+    "descr": "<U64",
+    "fortran_order": false,
+    "shape": [
+      15000
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "contract_version": "ieee300-b4-full-strict-v2-corrected",
+  "time_source": "derived_from_verified_generator_sampling_contract",
+  "x_interval": "[clearing-0.40, clearing-0.01]",
+  "y_interval": "[clearing, clearing+4.89]",
+  "archived_source_time_arrays_present": false,
+  "stored_xy_hashes_present": true,
+  "original_full_trajectory_reconstruction_claimed": false,
+  "source_npz_sha256": "267ceb0f7abba9fa5470137b18a1172759167074ddb319b5e7a394c562220dbf",
+  "full_scan_audit_id": "ieee300-b4-full-strict-v2-realdata-audit-final-20260728"
+}

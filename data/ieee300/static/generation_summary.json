@@ -1,0 +1,23 @@
+{
+  "n_requested": 5000,
+  "n_valid": 5000,
+  "n_failed": 0,
+  "x_shape": [
+    5000,
+    300,
+    2
+  ],
+  "y_shape": [
+    5000,
+    300,
+    2
+  ],
+  "input_definition": "X[:,:,0]=P_inj(pu), X[:,:,1]=Q_inj(pu)",
+  "target_definition": "Y[:,:,0]=V_mag(pu), Y[:,:,1]=V_ang(rad)",
+  "model_note": "Ybus + YV=I, same as sim_core build_ybus + _initial_solve",
+  "generation_sec": 6.618301153182983,
+  "V_mag_range": [
+    0.8743227124214172,
+    1.0798677206039429
+  ]
+}

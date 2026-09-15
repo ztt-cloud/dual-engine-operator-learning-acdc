@@ -1,0 +1,31 @@
+{
+  "n_samples": 15000,
+  "candidates": 74165,
+  "accepted_counts": {
+    "cf": 3274,
+    "large": 13530,
+    "stable_recovery": 9750,
+    "system_unstable": 5250
+  },
+  "targets": {
+    "cf": 3000,
+    "large": 3000,
+    "stable_recovery": 9750,
+    "system_unstable": 5250
+  },
+  "elapsed_sec": 332753.7159001827,
+  "errors": 0,
+  "sum_stable_angle_recovery": 12862,
+  "sum_sustained_angle_instability": 2138,
+  "sum_cf_event": 3274,
+  "sum_large_angle_non_sustained": 13530,
+  "sum_freq_severe_excursion": 11390,
+  "sum_voltage_non_recovery": 432,
+  "sum_system_unstable": 5250,
+  "sum_stable_recovery": 9750,
+  "sum_clean_stable_recovery": 0,
+  "natural_angle": 2138,
+  "natural_freq": 11390,
+  "natural_voltage": 432,
+  "natural_system_unstable": 5250
+}

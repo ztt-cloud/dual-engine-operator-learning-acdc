@@ -1,0 +1,36 @@
+{
+  "loss_names": [
+    "trajectory",
+    "first_difference",
+    "curvature",
+    "early_postfault",
+    "frequency_shape",
+    "pe_oscillation",
+    "trend_osc_separation",
+    "lcc_cf_joint",
+    "physical_bounds",
+    "entity_global_consistency",
+    "route_supervision",
+    "route_balance"
+  ],
+  "loss_weights": {
+    "trajectory": 1.0,
+    "first_difference": 0.2,
+    "curvature": 0.08,
+    "early_postfault": 0.5,
+    "frequency_shape": 0.35,
+    "pe_oscillation": 0.45,
+    "trend_osc_separation": 0.25,
+    "lcc_cf_joint": 0.3,
+    "physical_bounds": 0.05,
+    "entity_global_consistency": 0.15,
+    "route_supervision": 0.08,
+    "route_balance": 0.01
+  },
+  "all_weights_positive": true,
+  "loss_compute_dtype": "float32",
+  "model_forward_amp": true,
+  "amp_initial_scale": 128.0,
+  "amp_growth_interval": 2000,
+  "max_consecutive_amp_overflows": 8
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": [
+    "IEEE39: 10000 samples, 40 to 490 steps, 79 features",
+    "IEEE39: clearing alignment arrays verified",
+    "IEEE39: exactly 3500 sustained instability labels",
+    "IEEE39: 2001 unique test indices, in bounds",
+    "IEEE300: 15000 samples, 40 to 490 steps, 521 features",
+    "IEEE300: 10500/1500/3000 split is a disjoint complete partition",
+    "IEEE300: prediction test_indices exactly match the saved test split",
+    "NPZ array headers contain numeric or Unicode arrays, no object arrays",
+    "Source binaries preserved byte-for-byte; each release part SHA-256 recorded",
+    "Download utility reconstructs a three-part binary fixture exactly",
+    "Download utility rejects invalid checksum and parent-directory path traversal",
+    "All supporting NPZ/NPY headers checked: no object arrays",
+    "Every release part independently re-read and SHA-256 verified after packaging",
+    "Original 300-bus NPZ SHA-256 matches the previously archived provenance report"
+  ],
+  "limitations": [
+    "This checks packaging and selected data contracts, not full physical validation or independent replication of paper metrics.",
+    "No manuscript was present in the selected workspace; experiment selection follows the latest local runs."
+  ]
+}
