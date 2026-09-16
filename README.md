@@ -1,64 +1,351 @@
 # Dual-engine operator learning for AC/DC grids — simulation data
 
-本仓库整理用于交直流电网双引擎算子学习实验的公开仿真数据、样本划分与测试结果。
-动态大文件以 `paper-data-v1` Release 附件提供；静态数据、元数据、指标和校验清单直接保存在仓库中。
+This repository provides the simulation datasets, dataset splits, metadata, saved prediction outputs, evaluation summaries, and integrity manifests associated with the manuscript:
 
-**发布状态：完整数据已上传；15 个 Release 附件均已核对大小和 GitHub 返回的 SHA-256。**
+**《面向交-直流混合电力系统在线态势感知的双引擎算子学习方法》**
 
-## 数据范围
+The released material covers the two independently trained test systems used in the paper:
 
-| 实验 | 样本数 | 输入 → 输出 | 已保存的划分 |
+- an improved **IEEE 39-bus LCC-HVDC AC/DC system**; and
+- a **dynamically extended IEEE 300-bus LCC-HVDC AC/DC system** used for the large-scale study.
+
+All released data are simulation data. No real-world utility operating records or measurements are included.
+
+---
+
+## 1. Repository scope
+
+This release contains the finalized datasets and saved evaluation outputs used for the reported experiments. Temporary files, intermediate experimental versions, training caches, and model checkpoints are intentionally excluded.
+
+The repository is intended as a **data-and-results supplement**. It provides the data, saved splits, prediction outputs, metadata, checksums, and download/assembly utilities needed to inspect the released experiments. It does **not** claim to provide a complete standalone reproduction package for model training.
+
+Large dynamic archives are distributed through the GitHub Release:
+
+**`paper-data-v1`**
+
+The repository itself stores the smaller static datasets, metadata, manifests, evaluation summaries, and supporting files.
+
+---
+
+## 2. Experiments included in this release
+
+| Experiment | Samples | Input → output | Saved split |
 | --- | ---: | --- | --- |
-| IEEE39 动态，故障清除时刻对齐 | 10,000 | 40 × 79 → 490 × 79 | 训练 6,999 / 验证 1,000 / 测试 2,001；提供原始测试索引 |
-| 自建 300 节点 AC/DC 动态，输入域内插 | 15,000 | 40 × 521 → 490 × 521 | 训练 10,500 / 验证 1,500 / 测试 3,000；提供完整索引 |
-| IEEE39 静态引擎 | 5,000 | 39 × 2 → 39 × 2 | 提供完整数据和保存的测试预测 |
-| 自建 300 节点静态引擎 | 5,000 | 300 × 2 → 300 × 2 | 提供完整数据和保存的测试预测 |
+| IEEE 39-bus dynamic trajectory prediction | 10,000 | `40 × 79 → 490 × 79` | train 6,999 / validation 1,000 / test 2,001 |
+| IEEE 300-bus dynamic trajectory prediction | 15,000 | `40 × 521 → 490 × 521` | train 10,500 / validation 1,500 / test 3,000 |
+| IEEE 39-bus steady-state voltage reconstruction | 5,000 | `39 × 2 → 39 × 2` | complete dataset and saved test predictions |
+| IEEE 300-bus steady-state voltage reconstruction | 5,000 | `300 × 2 → 300 × 2` | complete dataset and saved test predictions |
 
-目录中的 `ieee300` 沿用原项目命名，实际为由 IEEE39 仿真逻辑扩展的自建 300 节点交直流动态基准，**不是官方 IEEE 300-bus 动态算例**。相关说明见 [算例来源](data/ieee300/case/ieee300_detailed_acdc_case.json)。数据为仿真结果，不包含真实电网运行记录。
+The IEEE 39-bus and IEEE 300-bus experiments were trained and evaluated independently, with separate datasets, normalization statistics, and model parameters.
 
-本次选取本地较新的 IEEE39 clearing-aligned 实验及 2026-08-28 的 300 节点现有数据内插实验。未将其他旧版本、临时文件或模型检查点混入该版本。该仓库是数据与结果补充材料，不声称包含完整训练软件或已独立复现论文。
+---
 
-## 下载与校验
+## 3. Correspondence to the manuscript
 
-克隆仓库后，使用 Python 3.10 或更新版本执行：
+### 3.1 IEEE 39-bus dynamic experiment
+
+The IEEE 39-bus dynamic dataset contains:
+
+- 10,000 fault records;
+- 40 historical samples per record;
+- 490 post-fault response samples per record;
+- sampling interval: **0.01 s**;
+- historical simulation-time window: **2.70–3.09 s**;
+- prediction simulation-time window: **3.10–7.99 s**;
+- 79 variables per time step.
+
+The released test archive contains 2,001 independent test cases together with the original dataset-row indices.
+
+For the saved IEEE 39-bus evaluation archive, the main trajectory used for the reported evaluation is stored as:
+
+```text
+y_pred
+```
+
+The corresponding raw output is also retained as:
+
+```text
+y_pred_raw
+```
+
+Detailed channel definitions are provided in:
+
+```text
+data/ieee39/dynamic/feature_layout.json
+```
+
+and in:
+
+```text
+DATA_DICTIONARY.md
+```
+
+### 3.2 IEEE 300-bus dynamic experiment
+
+The IEEE 300-bus dynamic dataset contains:
+
+- 15,000 fault scenarios;
+- 40 historical samples per scenario;
+- 490 post-fault response samples per scenario;
+- sampling interval: **0.01 s**;
+- history window aligned to the actual fault-clearing time \(t_c\):
+  \([t_c-0.40,\;t_c-0.01]\) s;
+- target window:
+  \([t_c,\;t_c+4.89]\) s;
+- 521 variables per time step.
+
+The saved split is:
+
+```text
+10,500 train / 1,500 validation / 3,000 test
+```
+
+The 521-dimensional state vector contains:
+
+| Slice | Contents |
+| --- | --- |
+| `0:300` | bus-voltage magnitudes |
+| `300:507` | 69 generators, interleaved `[delta_rel_deg, frequency_Hz, Pe_pu]` |
+| `507:516` | LCC-HVDC variables |
+| `516:521` | system-level auxiliary variables |
+
+For the IEEE 300-bus dynamic experiment, the paper-primary trajectory metrics use:
+
+```text
+y_pred_raw
+```
+
+Projected outputs are retained as supplementary results where available.
+
+### 3.3 IEEE 300-bus system provenance
+
+The paper-facing system name is the **dynamically extended IEEE 300-bus LCC-HVDC AC/DC system**.
+
+The dynamic generator, network, fault, converter-control, and LCC-HVDC components used for the trajectory-generation study were constructed for this work. The released case/provenance file is:
+
+```text
+data/ieee300/case/ieee300_detailed_acdc_case.json
+```
+
+The repository retains the historical directory name:
+
+```text
+ieee300
+```
+
+for continuity with the original project structure.
+
+The released dynamic benchmark should not be interpreted as an off-the-shelf official IEEE 300-bus dynamic model.
+
+---
+
+## 4. Download and assembly
+
+Clone the repository and use Python 3.10 or newer.
+
+List available large release assets:
 
 ```bash
 python tools/download_data.py --list
+```
+
+Download and assemble only IEEE 39-bus dynamic data:
+
+```bash
 python tools/download_data.py --only ieee39
+```
+
+Download and assemble only IEEE 300-bus dynamic data:
+
+```bash
 python tools/download_data.py --only ieee300
 ```
 
-不指定 `--only` 会下载全部动态数据和预测结果，共约 21.6 GiB。每个大附件小于 2 GiB；脚本逐片核对 SHA-256，并按原始字节顺序恢复 NPZ 文件。完整文件与每片的大小、校验值在 [release_assets.json](manifests/release_assets.json) 中。
+Running without `--only` downloads all released dynamic archives and saved prediction results:
 
-也可从 [Release 页面](https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/tag/paper-data-v1) 手动下载附件到一个文件夹，再执行：
+```bash
+python tools/download_data.py
+```
+
+The full dynamic download is approximately **21.6 GiB**.
+
+Each Release attachment is smaller than 2 GiB. The download utility checks SHA-256 values and reassembles the original NPZ files in byte order.
+
+Release asset sizes, part ordering, and checksums are recorded in:
+
+```text
+manifests/release_assets.json
+```
+
+Release page:
+
+https://github.com/ztt-cloud/dual-engine-operator-learning-acdc/releases/tag/paper-data-v1
+
+---
+
+## 5. Manual assembly of downloaded Release assets
+
+If the Release parts are downloaded manually, place them in one directory and run:
 
 ```bash
 python tools/download_data.py --assemble-only --assets-dir /path/to/downloaded/assets
 ```
 
-脚本保留下载分片，因此完整下载与重组需约 44 GiB 可用磁盘空间。NPZ 文件使用 NumPy 格式；分析数据需要 NumPy。
+The utility preserves the downloaded parts after assembly. A full download plus assembled files therefore requires approximately **44 GiB** of free disk space.
+
+---
+
+## 6. Loading the released data
+
+Example for IEEE 39-bus dynamic data:
 
 ```python
 import numpy as np
 
-with np.load('data/ieee39/dynamic/train_data_paper.npz', allow_pickle=False) as data:
-    print(data['X'].shape)  # (10000, 40, 79)
-    print(data['SUSTAINED_ANGLE'].sum())  # 3500
+with np.load(
+    "data/ieee39/dynamic/train_data_paper.npz",
+    allow_pickle=False
+) as data:
+    print(data["X"].shape)  # (10000, 40, 79)
+    print(data["Y"].shape)  # (10000, 490, 79)
 ```
 
-300 节点的 Y 数组展开后约 14.3 GiB。内存不足时可只解压 NPZ 内的 `X.npy` / `Y.npy`，再使用 `np.load(path, mmap_mode='r', allow_pickle=False)` 读取。NPZ 不能直接通过 `mmap_mode` 实现内部数组的内存映射。
+The IEEE 300-bus `Y` array is large when decompressed. If memory is limited, extract the internal `X.npy` or `Y.npy` member first and then load it using:
 
-## 文件与实验口径
+```python
+arr = np.load("Y.npy", mmap_mode="r", allow_pickle=False)
+```
 
-- `data/`：完整静态数据、动态元数据、样本索引、来源记录和 300 节点算例。
-- `results/`：保存的测试指标、训练历史、静态预测及动态预测的配套文件。
-- `manifests/`：来源文件、数据格式、SHA-256 和打包验证记录。
-- [DATA_DICTIONARY.md](DATA_DICTIONARY.md)：通道、标签、时间轴与结果解释。
+A compressed NPZ archive itself cannot provide true memory mapping of the arrays stored inside it.
 
-IEEE39 的持续功角失稳样本为 3,500 条；该比例不能直接套用到 300 节点系统失稳标签。300 节点的故障持续时间保留原始多档取值，不能表述成全部固定 0.10 s 的实验。300 节点论文主指标使用 `y_pred_raw`，投影结果仅作补充；IEEE39 保存指标的主轨迹为 `y_pred`（投影后），其原始轨迹同时保留为 `y_pred_raw`。
+---
 
-原始数值二进制数据保持不变。公开 JSON/CSV 中的本机绝对路径已清理，来源关系以相对路径记录。打包校验涵盖数组结构、部分数据约束、索引一致性和文件完整性；完整物理审计与论文结论的复核属于另一个范围。
+## 7. Repository structure
 
-## English overview
+```text
+.
+├── README.md
+├── DATA_DICTIONARY.md
+├── SHA256SUMS.txt
+├── data/
+│   ├── ieee39/
+│   └── ieee300/
+├── results/
+│   ├── ieee39/
+│   └── ieee300/
+├── manifests/
+└── tools/
+```
 
-This repository contains simulation datasets and saved evaluation outputs for dual-engine operator learning in AC/DC grids. It includes a 10,000-sample IEEE39 clearing-aligned dynamic experiment, a 15,000-sample input-domain interpolation experiment on a self-built 300-bus AC/DC benchmark, and two 5,000-sample steady-state datasets. The 300-bus benchmark is not an official IEEE 300-bus dynamic case. Large numerical archives are distributed as byte-preserving Release parts with SHA-256 checksums and a download/assembly utility. See the data dictionary for label and prediction conventions.
+Main directories:
+
+- `data/`  
+  Released static datasets, dynamic metadata, split/index files, channel definitions, provenance records, and case information.
+
+- `results/`  
+  Saved test metrics, static predictions, training histories retained for reporting, and dynamic prediction outputs.
+
+- `manifests/`  
+  Release-asset metadata, source-file mappings, byte sizes, SHA-256 values, and packaging/integrity records.
+
+- `tools/`  
+  Download, checksum, and assembly utilities.
+
+- `DATA_DICTIONARY.md`  
+  Detailed channel definitions, timing conventions, labels, prediction-output conventions, and provenance notes.
+
+---
+
+## 8. Important interpretation notes
+
+### IEEE 39-bus
+
+- The released dynamic dataset contains **3,500 sustained rotor-angle instability samples**.
+- `S`, `ANGLE`, `SUSTAINED_ANGLE`, `CF`, and other auxiliary labels should be interpreted according to `DATA_DICTIONARY.md`.
+- The saved bus/line numbering conventions must be preserved; do not automatically renumber metadata fields.
+- The released test archive contains the original test indices used to map predictions back to the 10,000-sample dataset.
+
+### IEEE 300-bus
+
+- Fault duration is **not fixed to 0.10 s**; the released data retain multiple duration levels.
+- System instability should not be equated with the narrower sustained rotor-angle-instability label.
+- Event labels may overlap and must not be summed as mutually exclusive classes.
+- The paper-primary dynamic metrics use `y_pred_raw`.
+- The released experiment uses the saved 10,500 / 1,500 / 3,000 split.
+
+---
+
+## 9. Data integrity and provenance
+
+The numerical archives are preserved without modification.
+
+Public JSON/CSV artifacts have been sanitized to remove machine-specific absolute paths where applicable. Source relationships are recorded using repository-relative paths.
+
+Integrity information is provided in:
+
+```text
+manifests/release_assets.json
+manifests/source_files.json
+SHA256SUMS.txt
+```
+
+The release checks cover:
+
+- file sizes;
+- SHA-256 hashes;
+- archive-part ordering;
+- array headers and shapes;
+- split/index consistency;
+- selected structural data checks.
+
+The repository packaging checks are intended to verify the released artifacts and their provenance. They do not replace a full independent physical re-audit of every simulated trajectory.
+
+---
+
+## 10. Reproducibility scope
+
+This repository is a **data and saved-results release**.
+
+Included:
+
+- released simulation datasets;
+- train/validation/test split information where available;
+- original test indices;
+- saved prediction arrays;
+- reported evaluation summaries;
+- metadata and provenance files;
+- checksum and download/assembly utilities.
+
+Not included in this release:
+
+- model checkpoints;
+- temporary caches;
+- intermediate simulation outputs;
+- unrelated experimental versions;
+- a complete standalone training environment.
+
+---
+
+## 11. Data availability
+
+The data used in this study were generated from research-specific improved IEEE 39-bus and dynamically extended IEEE 300-bus LCC-HVDC AC/DC systems through power-flow calculations and physics-based time-domain simulations.
+
+Public repository:
+
+https://github.com/ztt-cloud/dual-engine-operator-learning-acdc
+
+Large numerical archives are available through the `paper-data-v1` GitHub Release.
+
+---
+
+## 12. Citation
+
+If you use this dataset or the saved evaluation outputs, please cite the associated paper.
+
+The formal citation will be updated here after publication.
+
+---
+
+## 13. Contact
+
+For questions about the released data and manuscript correspondence, please use the GitHub Issues page of this repository.
