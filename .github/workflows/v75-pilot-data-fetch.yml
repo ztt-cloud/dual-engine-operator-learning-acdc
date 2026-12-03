@@ -26,10 +26,24 @@ jobs:
           curl -fL --retry 5 --retry-delay 3 "$base/IEEE300_15000_Index_and_Reader.zip" -o pilot-data/IEEE300_15000_Index_and_Reader.zip
           sha256sum pilot-data/*.zip
           ls -lh pilot-data
-      - name: Upload source data as workflow artifact
+      - name: Upload shard 1
         uses: actions/upload-artifact@v4
         with:
-          name: v75-pilot-data-first-two-shards
-          path: pilot-data/
+          name: v75-pilot-shard-01
+          path: pilot-data/IEEE300_part_01_of_15.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: Upload shard 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: v75-pilot-shard-02
+          path: pilot-data/IEEE300_part_02_of_15.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: Upload index and reader
+        uses: actions/upload-artifact@v4
+        with:
+          name: v75-pilot-index-reader
+          path: pilot-data/IEEE300_15000_Index_and_Reader.zip
           if-no-files-found: error
           compression-level: 0
